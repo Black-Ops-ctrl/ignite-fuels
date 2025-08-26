@@ -1,0 +1,109 @@
+name: ignite_fuels
+description: "A new Flutter project."
+
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.6.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  cupertino_icons: ^1.0.8
+  flutter_screenutil: ^5.9.3
+  get: ^4.7.2
+  flutter_svg: ^2.0.17
+  image_picker: ^1.1.2
+  intl: ^0.20.2
+  rename_app: ^1.6.3
+  animations: ^2.0.11
+  animate_do: ^4.2.0
+  page_transition: ^2.2.1
+  google_maps_flutter: ^2.12.2
+  geolocator: ^9.0.2
+  permission_handler: ^12.0.0+1
+  firebase_auth: ^5.6.0
+  google_sign_in: ^6.3.0
+  firebase_core: ^3.12.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  flutter_lints: ^5.0.0
+  flutter_launcher_icons: ^0.14.3
+
+flutter_icons:
+  android: true
+  ios: true
+  image_path: "assets/images/app_logo.png"
+
+flutter:
+  assets:
+    - assets/icons/services/cardetailing.png
+    - assets/icons/services/carinspection.png
+    - assets/icons/services/carservice.png
+    - assets/icons/services/carwash.png
+    - assets/icons/services/fueldelivery.png
+    - assets/icons/services/oilchange.png
+    - assets/icons/services/wheelcare.png
+    - assets/icons/booking/booking.png
+    - assets/icons/payment/p1.png
+    - assets/icons/payment/p2.png
+    - assets/icons/payment/p3.png
+    - assets/icons/payment/p4.png
+    - assets/icons/payment/p5.png
+    - assets/icons/payment/p6.png
+    - assets/icons/carservice/cs1.png
+    - assets/icons/carservice/cs2.png
+    - assets/icons/carservice/cs3.png
+    - assets/icons/carservice/cs4.png
+    - assets/icons/wheelcare/wc1.png
+    - assets/icons/wheelcare/emergency.png
+    - assets/icons/oilchange/oc1.png
+    - assets/icons/oilchange/oc2.png
+    - assets/icons/oilchange/oc3.png
+    - assets/icons/oilchange/oc4.png
+    - assets/icons/fueldelivery/f1.png
+    - assets/icons/fueldelivery/f2.png
+    - assets/icons/fueldelivery/f3.png
+    - assets/icons/carwash/cw1.png
+    - assets/icons/carwash/cw2.png
+    - assets/icons/carwash/cw3.png
+    - assets/icons/vehicle/V1.png
+    - assets/icons/vehicle/V2.png
+    - assets/icons/vehicle/V3.png
+    - assets/icons/vehicle/V4.png
+    - assets/icons/vehicle/V5.png
+    - assets/icons/vehicle/V6.png
+    - assets/icons/vehicle/V7.png
+    - assets/icons/vehicle/V8.png
+    - assets/icons/vehicle/V9.png
+    - assets/icons/vehicle/V10.png
+    - assets/icons/vehicle/V11.png
+    - assets/images/logo.png
+    - assets/images/app_logo1.png
+    - assets/images/w0.png
+    - assets/images/w1.png
+    - assets/images/w2.png
+    - assets/images/w3.png
+    - assets/images/slide1.png
+    - assets/images/slide2.png
+    - assets/images/slide3.png
+    - assets/images/slide5.png
+    - assets/images/profile.png
+    - assets/images/tick.png
+    - assets/images/apple.png
+    - assets/images/google.png
+    - assets/images/facebook.png
+
+
+  uses-material-design: true
+  fonts:
+    - family: Co Headline.otf
+      fonts:
+        - asset: assets/fonts/Poppins-Regular.ttf
+        - asset: assets/fonts/Poppins-SemiBold.ttf

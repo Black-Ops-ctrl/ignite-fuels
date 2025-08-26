@@ -1,0 +1,98 @@
+{
+  "project_info": {
+    "project_number": "835937429970",
+    "project_id": "e-commerce-app-95ca3",
+    "storage_bucket": "e-commerce-app-95ca3.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:835937429970:android:1a8ece4a41c78d1b7c000b",
+        "android_client_info": {
+          "package_name": "com.example.ecommerce_app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "835937429970-40bhmfq2armr7d1epo4rcqqhvqecac1t.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.ecommerce_app",
+            "certificate_hash": "1898cdb71afd3f9ed759ecbce2d57bd939d77ce5"
+          }
+        },
+        {
+          "client_id": "835937429970-5qj28vhar5qtir0cohgqickjo64nglbn.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDcnkXxiqEUU17LvRWipt0reUlqKwMGg7g"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "835937429970-5qj28vhar5qtir0cohgqickjo64nglbn.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "835937429970-4uq2k3v5dtlm7mj3rdur7mju8405kk2t.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.igniteFuels"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:835937429970:android:0c077097ae3c44357c000b",
+        "android_client_info": {
+          "package_name": "com.example.ignite_fuels"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "835937429970-eb9994kh0m5e8qro4lg8tddkseg19pca.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.ignite_fuels",
+            "certificate_hash": "1898cdb71afd3f9ed759ecbce2d57bd939d77ce5"
+          }
+        },
+        {
+          "client_id": "835937429970-5qj28vhar5qtir0cohgqickjo64nglbn.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDcnkXxiqEUU17LvRWipt0reUlqKwMGg7g"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "835937429970-5qj28vhar5qtir0cohgqickjo64nglbn.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "835937429970-4uq2k3v5dtlm7mj3rdur7mju8405kk2t.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.igniteFuels"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

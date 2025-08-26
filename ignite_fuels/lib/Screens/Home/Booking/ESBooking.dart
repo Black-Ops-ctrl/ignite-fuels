@@ -1,0 +1,275 @@
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:ignite_fuels/Core/app_theme.dart';
+import 'package:ignite_fuels/Core/app_styles.dart';
+import '../../../Controllers/ES_DN_Controller.dart';
+import '../../Booking & Payment/ES_Booking&Payment.dart';
+
+class ESBookingScreen extends StatelessWidget {
+  ESBookingScreen({super.key});
+
+  final ESBookingController EScontroller = Get.put(ESBookingController());
+
+  final TextEditingController fullNameController = TextEditingController();
+  final TextEditingController cityController = TextEditingController();
+  final TextEditingController stateController = TextEditingController();
+  final TextEditingController address1Controller = TextEditingController();
+  final TextEditingController address2Controller = TextEditingController();
+  final TextEditingController instructionsController = TextEditingController();
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      extendBodyBehindAppBar: true,
+      body: Stack(
+        children: [
+          Container(
+            decoration: const BoxDecoration(
+              image: DecorationImage(
+                image: AssetImage("assets/images/w0.png"),
+                fit: BoxFit.cover,
+              ),
+            ),
+          ),
+          SafeArea(
+            child: Column(
+              children: [
+                Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 16.0.w, vertical: 8.h),
+                  child: Row(
+                    children: [
+                      IconButton(
+                        onPressed: () => Get.back(),
+                        icon: Icon(Icons.arrow_back, color: AppTheme.button),
+                      ),
+                      Padding(
+                        padding: EdgeInsets.only(left: 30.w),
+                        child: Text(
+                          'Emergency Services',
+                          style: AppTextStyles.medium1.copyWith(
+                            fontWeight: FontWeight.bold,
+                            color: AppTheme.primaryColor,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                Expanded(
+                  child: SingleChildScrollView(
+                    padding: EdgeInsets.fromLTRB(20.w, 0, 20.w, 60.h),
+                    child: Column(
+                      children: [
+                        SizedBox(height: 10.h),
+                        _buildTextField(
+                          icon: Icons.person,
+                          controller: fullNameController,
+                          hint: "Full Name",
+                          inputFormatters: [
+                            CapitalizeWordsInputFormatter(),
+                            OnlyAlphabetsInputFormatter(),
+                          ],
+                        ),
+                        _buildTextField(
+                          icon: Icons.location_on,
+                          controller: cityController,
+                          hint: "City Name",
+                          inputFormatters: [CapitalizeWordsInputFormatter()],
+                        ),
+                        _buildTextField(
+                          icon: Icons.account_balance,
+                          controller: stateController,
+                          hint: "State/Province",
+                          inputFormatters: [CapitalizeWordsInputFormatter()],
+                        ),
+                        _buildTextField(
+                          icon: Icons.location_on,
+                          controller: address1Controller,
+                          hint: "Address Line 01",
+                          subHint: "(Example: House#123 Tulip Street)",
+                          inputFormatters: [CapitalizeWordsInputFormatter()],
+                        ),
+                        _buildTextField(
+                          icon: Icons.location_on,
+                          controller: address2Controller,
+                          hint: "Address Line 02",
+                          subHint: "(Block A, Springfield Society, Lhr)",
+                          inputFormatters: [CapitalizeWordsInputFormatter()],
+                        ),
+                        _buildTextField(
+                          icon: Icons.mic,
+                          controller: instructionsController,
+                          hint: "Instructions/Problem",
+                          maxLines: 5,
+                          inputFormatters: [CapitalizeWordsInputFormatter()],
+                        ),
+                        SizedBox(height: 5.h),
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 50.0),
+                          child: ElevatedButton(
+                            onPressed: () {
+                              final fullName = fullNameController.text.trim();
+
+                              if (fullName.isEmpty ||
+                                  cityController.text.trim().isEmpty ||
+                                  stateController.text.trim().isEmpty ||
+                                  address1Controller.text.trim().isEmpty ||
+                                  address2Controller.text.trim().isEmpty) {
+                                Get.snackbar(
+                                  'Incomplete Form',
+                                  'Please fill all the fields before proceeding.',
+                                  snackPosition: SnackPosition.TOP,
+                                  backgroundColor: AppTheme.background,
+                                  colorText: AppTheme.primaryColor,
+                                  borderRadius: 12.0,
+                                  margin: const EdgeInsets.all(12.0),
+                                  duration: const Duration(seconds: 4),
+                                  animationDuration: const Duration(milliseconds: 300),
+                                  borderWidth: 2.0,
+                                  borderColor: AppTheme.primaryColor,
+                                );
+                                return;
+                              }
+
+                              if (RegExp(r'\d').hasMatch(fullName)) {
+                                Get.snackbar(
+                                  'Invalid Name',
+                                  'Full Name must contain only alphabets.',
+                                  snackPosition: SnackPosition.TOP,
+                                  backgroundColor: AppTheme.background,
+                                  colorText: AppTheme.primaryColor,
+                                  borderRadius: 12.0,
+                                  margin: const EdgeInsets.all(12.0),
+                                  duration: const Duration(seconds: 4),
+                                  animationDuration: const Duration(milliseconds: 300),
+                                  borderWidth: 2.0,
+                                  borderColor: AppTheme.primaryColor,
+                                );
+                                return;
+                              }
+
+                              EScontroller.saveOrderDetails(
+                                fullName: fullName,
+                                city: cityController.text.trim(),
+                                state: stateController.text.trim(),
+                                address1: address1Controller.text.trim(),
+                                address2: address2Controller.text.trim(),
+                                selectedServiceType: EScontroller.selectedServiceType.value,
+                              );
+
+                              Get.to(() => ESBookingPaymentScreen(),
+                                transition: Transition.rightToLeft,
+                                duration: Duration(milliseconds: 500),
+                              );
+                            },
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor: AppTheme.button,
+                              foregroundColor: AppTheme.secondaryColor,
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(16),
+                              ),
+                              padding: const EdgeInsets.symmetric(vertical: 16),
+                              minimumSize: const Size(double.infinity, 50),
+                            ),
+                            child: Text(
+                              "NEXT",
+                              style: AppTextStyles.Boldtext.copyWith(fontWeight: FontWeight.w700),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildTextField({
+    required IconData icon,
+    required TextEditingController controller,
+    required String hint,
+    String? subHint,
+    int maxLines = 1,
+    List<TextInputFormatter>? inputFormatters,
+  }) {
+    return Padding(
+      padding: EdgeInsets.only(bottom: 12.h),
+      child: Container(
+        padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
+        decoration: BoxDecoration(
+          color: AppTheme.secondaryColor,
+          borderRadius: BorderRadius.circular(12.r),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Icon(icon, color: AppTheme.button),
+                SizedBox(width: 18.w),
+                Expanded(
+                  child: TextField(
+                    controller: controller,
+                    maxLines: maxLines,
+                    inputFormatters: inputFormatters,
+                    style: TextStyle(color: AppTheme.primaryColor),
+                    decoration: InputDecoration(
+                      contentPadding: EdgeInsets.symmetric(vertical: 8.h),
+                      hintText: hint,
+                      hintStyle: const TextStyle(color: AppTheme.primaryColor),
+                      border: InputBorder.none,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            if (subHint != null)
+              Padding(
+                padding: EdgeInsets.only(left: 40.w, top: 4.h),
+                child: Text(
+                  subHint,
+                  style: const TextStyle(
+                    color: AppTheme.greyText,
+                    fontSize: 12,
+                  ),
+                ),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+// Reusable InputFormatters
+
+class CapitalizeWordsInputFormatter extends TextInputFormatter {
+  @override
+  TextEditingValue formatEditUpdate(TextEditingValue oldValue, TextEditingValue newValue) {
+    final words = newValue.text.split(' ').map((word) {
+      if (word.isEmpty) return '';
+      return word[0].toUpperCase() + word.substring(1).toLowerCase();
+    }).join(' ');
+
+    return TextEditingValue(
+      text: words,
+      selection: TextSelection.collapsed(offset: words.length),
+    );
+  }
+}
+
+class OnlyAlphabetsInputFormatter extends TextInputFormatter {
+  final _regExp = RegExp(r'^[a-zA-Z\s]*$');
+
+  @override
+  TextEditingValue formatEditUpdate(TextEditingValue oldValue, TextEditingValue newValue) {
+    return _regExp.hasMatch(newValue.text) ? newValue : oldValue;
+  }
+}
